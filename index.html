@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ResumeCraft — Craft a Resume That Gets You Hired</title>
+    <meta
+      name="description"
+      content="Build a beautiful resume with a live preview. Type on the left, watch your CV update in real time, switch templates and colours, then print or save as PDF."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ============ FRONT PAGE ============ -->
+    <div id="landingView">
+      <header class="topbar landing-nav">
+        <div class="brand">
+          <span class="brand-mark">RC</span>
+          <div class="brand-text">
+            <strong>ResumeCraft</strong>
+            <small>Interactive Resume Builder</small>
+          </div>
+        </div>
+        <button type="button" class="primary-btn nav-cta go-themes">
+          Create My Resume
+        </button>
+      </header>
+
+      <section class="hero hero-pro">
+        <div class="hero-copy">
+          <p class="eyebrow">Free &middot; No sign-up &middot; Live preview</p>
+          <h1>The resume builder<br />that gets you <em>hired</em></h1>
+          <p class="hero-sub">
+            Choose a professionally designed theme, add your details, and watch
+            your CV take shape in real time.
+          </p>
+          <div class="hero-cta left">
+            <button type="button" class="primary-btn big go-themes">
+              Create My Resume
+            </button>
+            <span class="hero-note">6 themes &middot; PDF download</span>
+          </div>
+          <div class="hero-proof">
+            <div><strong>6</strong><span>Pro themes</span></div>
+            <div><strong>Live</strong><span>A4 preview</span></div>
+            <div><strong>PDF</strong><span>Print-ready</span></div>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img
+            src="https://resumecraft-img-hero.vercel.app/hero.webp"
+            alt="Illustration of a glowing CV document with skill bars"
+          />
+          <div class="float-card float-cv">
+            <span class="float-dot"></span>
+            <div>
+              <strong>Live Preview</strong
+              ><small>Your CV updates as you type</small>
+            </div>
+          </div>
+          <div class="float-card float-pdf">
+            <strong>PDF</strong>
+            <div>
+              <strong>One-click download</strong
+              ><small>Clean A4, ready to send</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="steps-strip">
+        <figure class="step-photo">
+          <img
+            src="https://resumecraft-img-write.vercel.app/write.webp"
+            alt="Illustration of a pen writing a resume"
+            loading="lazy"
+          />
+          <figcaption>
+            <span>01</span><strong>Write</strong
+            ><small>Your story, guided section by section</small>
+          </figcaption>
+        </figure>
+        <figure class="step-photo">
+          <img
+            src="https://resumecraft-img-design.vercel.app/design.webp"
+            alt="Illustration of resume template designs"
+            loading="lazy"
+          />
+          <figcaption>
+            <span>02</span><strong>Design</strong
+            ><small>Six themes, colours and live preview</small>
+          </figcaption>
+        </figure>
+        <figure class="step-photo">
+          <img
+            src="https://resumecraft-img-hired.vercel.app/hired.webp"
+            alt="Illustration of a trophy and career success"
+            loading="lazy"
+          />
+          <figcaption>
+            <span>03</span><strong>Get hired</strong
+            ><small>Download and send with confidence</small>
+          </figcaption>
+        </figure>
+      </section>
+
+      <footer class="landing-footer">
+        <span class="brand-mark small">RC</span>
+        <p>ResumeCraft — HTML, CSS &amp; JavaScript · DecodeLabs Project 3</p>
+      </footer>
+    </div>
+
+    <!-- ============ THEME GALLERY ============ -->
+    <div id="themesView" hidden>
+      <header class="topbar landing-nav">
+        <div class="brand">
+          <span class="brand-mark">RC</span>
+          <div class="brand-text">
+            <strong>ResumeCraft</strong>
+            <small>Interactive Resume Builder</small>
+          </div>
+        </div>
+        <button type="button" id="themesBackBtn" class="ghost-btn">
+          &larr; Home
+        </button>
+      </header>
+      <section class="templates-section">
+        <p class="eyebrow center">Step 1 — Choose your theme</p>
+        <h2 class="section-title">Pick a design you love</h2>
+        <p class="section-sub">
+          Click a theme to open the editor. You can switch themes anytime — your
+          data stays.
+        </p>
+        <div class="template-grid" id="templateGrid"></div>
+      </section>
+    </div>
+
+    <!-- ============ EDITOR VIEW ============ -->
+    <div id="appView" hidden>
+      <header class="topbar editor-bar">
+        <div class="brand">
+          <span class="brand-mark">RC</span>
+          <div class="brand-text">
+            <strong>ResumeCraft</strong>
+            <small>Resume Editor</small>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <button
+            type="button"
+            id="backBtn"
+            class="tool-btn"
+            title="Back to themes"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M19 12H5" />
+              <path d="m11 18-6-6 6-6" />
+            </svg>
+            <span>Themes</span>
+          </button>
+          <span class="tool-divider"></span>
+          <label class="tool-group"
+            ><span class="tool-label">Template</span>
+            <select
+              id="templateSelect"
+              class="template-select"
+              aria-label="Template"
+            >
+              <option value="modern">Modern</option>
+              <option value="classic">Classic</option>
+              <option value="minimal">Minimal</option>
+              <option value="executive">Executive</option>
+              <option value="creative">Creative</option>
+              <option value="compact">Compact ATS</option>
+            </select>
+          </label>
+          <span class="tool-divider"></span>
+          <div class="tool-group">
+            <span class="tool-label">Colour</span>
+            <div class="accent-row" role="group" aria-label="Accent colour">
+              <button
+                type="button"
+                class="accent-dot active"
+                data-accent="#d81b74"
+                style="--dot: #d81b74"
+                aria-label="Pink"
+              ></button>
+              <button
+                type="button"
+                class="accent-dot"
+                data-accent="#7c3aed"
+                style="--dot: #7c3aed"
+                aria-label="Violet"
+              ></button>
+              <button
+                type="button"
+                class="accent-dot"
+                data-accent="#059669"
+                style="--dot: #059669"
+                aria-label="Emerald"
+              ></button>
+              <button
+                type="button"
+                class="accent-dot"
+                data-accent="#e11d48"
+                style="--dot: #e11d48"
+                aria-label="Rose"
+              ></button>
+              <button
+                type="button"
+                class="accent-dot"
+                data-accent="#d97706"
+                style="--dot: #d97706"
+                aria-label="Amber"
+              ></button>
+              <button
+                type="button"
+                class="accent-dot"
+                data-accent="#0f172a"
+                style="--dot: #0f172a"
+                aria-label="Slate"
+              ></button>
+            </div>
+          </div>
+          <span class="tool-divider"></span>
+          <label class="tool-group"
+            ><span class="tool-label">Font</span>
+            <select
+              id="fontSelect"
+              class="template-select"
+              aria-label="Resume font"
+            >
+              <option value="">Theme default</option>
+              <option value="'Inter',sans-serif">Inter</option>
+              <option value="'Playfair Display',Georgia,serif">
+                Playfair Serif
+              </option>
+              <option value="'Space Grotesk',sans-serif">Space Grotesk</option>
+              <option value="Georgia,'Times New Roman',serif">Georgia</option>
+            </select>
+          </label>
+          <div class="tool-group">
+            <span class="tool-label">Text size</span>
+            <div class="size-stepper">
+              <button
+                type="button"
+                id="fontMinus"
+                class="step-btn"
+                aria-label="Smaller text"
+              >
+                A&minus;
+              </button>
+              <span id="fontSizeVal">100%</span>
+              <button
+                type="button"
+                id="fontPlus"
+                class="step-btn"
+                aria-label="Bigger text"
+              >
+                A+
+              </button>
+            </div>
+          </div>
+          <span class="tool-divider"></span>
+          <button
+            type="button"
+            id="themeToggle"
+            class="tool-btn icon-only"
+            title="Dark / light editor"
+            aria-label="Toggle dark editor"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="sampleBtn"
+            class="tool-btn"
+            title="Load sample resume"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"
+              />
+              <path
+                d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"
+              /></svg
+            ><span>Sample</span>
+          </button>
+          <button
+            type="button"
+            id="resetBtn"
+            class="tool-btn danger"
+            title="Reset to blank resume"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 12a9 9 0 1 0 3-6.7" />
+              <path d="M3 4v5h5" /></svg
+            ><span>Reset</span>
+          </button>
+          <button type="button" id="printBtn" class="primary-btn download-btn">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3v12" />
+              <path d="m6 11 6 6 6-6" />
+              <path d="M4 21h16" /></svg
+            ><span>Download PDF</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <!-- ============ EDITOR ============ -->
+        <section class="editor" aria-label="Resume editor">
+          <nav class="section-nav" aria-label="Editor sections">
+            <a href="#sec-personal">Personal</a><a href="#sec-skills">Skills</a
+            ><a href="#sec-experience">Experience</a
+            ><a href="#sec-education">Education</a
+            ><a href="#sec-projects">Projects</a>
+          </nav>
+          <div class="completeness card">
+            <div class="completeness-head">
+              <span>Resume completeness</span>
+              <strong id="completePct">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="completeBar"></div>
+            </div>
+            <p class="hint" id="completeHint">
+              Start typing — your CV updates live on the right.
+            </p>
+          </div>
+
+          <div class="card" id="sec-personal">
+            <h2><span class="sec-num">01</span> Personal Information</h2>
+            <div class="photo-row">
+              <img
+                id="photoPreview"
+                class="photo-preview"
+                alt="Profile photo preview"
+              />
+              <div>
+                <label class="upload-btn" for="photoInput">Upload Photo</label>
+                <input type="file" id="photoInput" accept="image/*" hidden />
+                <button type="button" id="photoRemove" class="text-btn">
+                  Remove
+                </button>
+                <p class="hint">Square photo looks best.</p>
+              </div>
+            </div>
+            <div class="grid-2">
+              <label
+                >Full Name<input
+                  type="text"
+                  id="f-name"
+                  placeholder="e.g. Arif Rahman"
+              /></label>
+              <label
+                >Job Title<input
+                  type="text"
+                  id="f-title"
+                  placeholder="e.g. Web Developer & Digital Marketer"
+              /></label>
+              <label
+                >Email<input
+                  type="email"
+                  id="f-email"
+                  placeholder="you@example.com"
+              /></label>
+              <label
+                >Phone<input
+                  type="tel"
+                  id="f-phone"
+                  placeholder="+880 1XXX-XXXXXX"
+              /></label>
+              <label
+                >Location<input
+                  type="text"
+                  id="f-location"
+                  placeholder="Dhaka, Bangladesh"
+              /></label>
+              <label
+                >Website / Portfolio<input
+                  type="text"
+                  id="f-website"
+                  placeholder="your-portfolio.vercel.app"
+              /></label>
+            </div>
+            <label class="full"
+              >Professional Summary
+              <textarea
+                id="f-summary"
+                rows="4"
+                maxlength="420"
+                placeholder="Two or three lines about who you are, what you do best, and what you are looking for."
+              ></textarea>
+            </label>
+            <p class="hint right">
+              <span id="summaryCount">0</span> / 420 characters
+            </p>
+          </div>
+
+          <div class="card" id="sec-skills">
+            <h2><span class="sec-num">02</span> Skills</h2>
+            <div class="skill-add">
+              <input
+                type="text"
+                id="skillName"
+                placeholder="Skill name, e.g. JavaScript"
+              />
+              <label class="level-label"
+                >Level
+                <input
+                  type="range"
+                  id="skillLevel"
+                  min="10"
+                  max="100"
+                  step="5"
+                  value="80"
+                />
+                <span id="skillLevelVal">80%</span>
+              </label>
+              <button type="button" id="skillAdd" class="primary-btn small">
+                + Add
+              </button>
+            </div>
+            <ul id="skillList" class="chip-list"></ul>
+            <p class="hint">
+              Tip: press Enter in the skill box to add quickly.
+            </p>
+          </div>
+
+          <div class="card" id="sec-experience">
+            <div class="card-head">
+              <h2><span class="sec-num">03</span> Work Experience</h2>
+              <button
+                type="button"
+                class="ghost-btn small"
+                data-add="experience"
+              >
+                + Add Job
+              </button>
+            </div>
+            <div id="experienceList" class="entry-list"></div>
+          </div>
+
+          <div class="card" id="sec-education">
+            <div class="card-head">
+              <h2><span class="sec-num">04</span> Education</h2>
+              <button
+                type="button"
+                class="ghost-btn small"
+                data-add="education"
+              >
+                + Add Education
+              </button>
+            </div>
+            <div id="educationList" class="entry-list"></div>
+          </div>
+
+          <div class="card" id="sec-projects">
+            <div class="card-head">
+              <h2><span class="sec-num">05</span> Projects</h2>
+              <button type="button" class="ghost-btn small" data-add="project">
+                + Add Project
+              </button>
+            </div>
+            <div id="projectList" class="entry-list"></div>
+          </div>
+
+          <p class="autosave-note" id="autosaveNote">
+            ✓ Auto-saved in your browser
+          </p>
+        </section>
+
+        <!-- ============ PREVIEW ============ -->
+        <section class="preview-wrap" aria-label="Live resume preview">
+          <div class="preview-toolbar">
+            <span class="live-dot"></span> Live Preview
+            <span class="preview-size">A4</span>
+          </div>
+          <div class="preview-scroll">
+            <article id="resume" class="resume tpl-modern">
+              <header class="r-head">
+                <img id="r-photo" class="r-photo" alt="" />
+                <div class="r-head-text">
+                  <h1 id="r-name">Your Name</h1>
+                  <p id="r-title" class="r-title">Your Job Title</p>
+                  <p class="r-contact">
+                    <span id="r-email"></span><span id="r-phone"></span
+                    ><span id="r-location"></span><span id="r-website"></span>
+                  </p>
+                </div>
+              </header>
+
+              <section class="r-section" id="r-summary-section">
+                <h2>Professional Summary</h2>
+                <p id="r-summary"></p>
+              </section>
+
+              <section class="r-section" id="r-skills-section">
+                <h2>Skills</h2>
+                <div id="r-skills" class="r-skills"></div>
+              </section>
+
+              <section class="r-section" id="r-experience-section">
+                <h2>Work Experience</h2>
+                <div id="r-experience"></div>
+              </section>
+
+              <section class="r-section" id="r-projects-section">
+                <h2>Projects</h2>
+                <div id="r-projects"></div>
+              </section>
+
+              <section class="r-section" id="r-education-section">
+                <h2>Education</h2>
+                <div id="r-education"></div>
+              </section>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
